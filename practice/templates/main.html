@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Список дел на день</h1>
+
+    {% regroup tasks by category as grouped_tasks %}
+
+    {% for category in grouped_tasks %}
+        <h2>Категория {{category.grouper}}</h2>
+
+        <ol style="background-color: {% cycle 'red' 'blue' %}; padding: 5px; margin-bottom: 5px;">
+            {% for task in category.list %}
+                <li>
+                    {% if task.completed %}
+                        <del>{{ task.title }}</del> ({{ task.time }}) - <b>выполнено</b>
+                    {% else %}
+                        {{ task.title }} ({{ task.time }})
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+
+        {%empty%}
+        <p>На сегодня задач нет</p>
+    {% endfor %}
+</body>
+</html>
